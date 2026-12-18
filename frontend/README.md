@@ -69,4 +69,11 @@ Preguntas que pueden hacerte
 ¿El stock baja cuando alguien compra? Todavía no, porque "Finalizar compra" es un aviso. Eso se hará con los pedidos.
 ¿Qué sigue? Formulario de compra y pedidos, historial de movimientos de inventario y el backend con su base de datos.
 -------------------------------------------------------------------------------------------------------------------------------------------
+Tambien se agrego para publicar la pagina web utilize base44 o mejor dicho vercel para poder publicarla, antes de eso utilize en git bash
+y hice una compilacion  utilizando el codigo:
+
+cd frontend
+npm run build
+
+esto me genero una carpeta llamada dist que es
 
