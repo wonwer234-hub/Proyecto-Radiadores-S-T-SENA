@@ -6,7 +6,7 @@ function Pie() {
       <div className="pie-contenido">
         <div>
           <strong className="pie-logo">RADIADORES <span>S&T</span></strong>
-          <p>En radiadores S%T queremos que nuestros clientes disfruten de la mejor atención y soluciones para sus vehículos y sus radiadores.</p>
+          <p>En radiadores S&T queremos que nuestros clientes disfruten de la mejor atención y soluciones para sus vehículos y sus radiadores.</p>
         </div>
 
         <div>
@@ -15,6 +15,7 @@ function Pie() {
           <Link to="/catalogo">Catálogo</Link>
           <Link to="/nosotros">Nosotros</Link>
           <Link to="/contacto">Contacto</Link>
+          <Link to="/login">Acceso administrador</Link>
         </div>
 
         <div>

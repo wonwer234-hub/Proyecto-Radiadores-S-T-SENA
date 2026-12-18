@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { productos } from '../data/productos';
 import TarjetaProducto from '../components/TarjetaProducto';
 
-function Catalogo({ agregarAlCarrito }) {
-  const [busqueda, setBusqueda] = useState('');
+const tipos = ['Todos', 'Carro', 'Moto'];
 
-  const filtrados = productos.filter((p) =>
-    p.nombre.toLowerCase().includes(busqueda.toLowerCase())
+function Catalogo({ productos, agregarAlCarrito }) {
+  const [busqueda, setBusqueda] = useState('');
+  const [tipo, setTipo] = useState('Todos');
+
+  const filtrados = productos.filter(
+    (p) =>
+      p.nombre.toLowerCase().includes(busqueda.toLowerCase()) &&
+      (tipo === 'Todos' || p.tipo === tipo)
   );
 
   return (
@@ -24,8 +28,20 @@ function Catalogo({ agregarAlCarrito }) {
         onChange={(e) => setBusqueda(e.target.value)}
       />
 
+      <div className="filtros">
+        {tipos.map((t) => (
+          <button
+            key={t}
+            className={tipo === t ? 'chip activo' : 'chip'}
+            onClick={() => setTipo(t)}
+          >
+            {t === 'Todos' ? 'Todos' : `${t}s`}
+          </button>
+        ))}
+      </div>
+
       {filtrados.length === 0 ? (
-        <p className="sin-resultados">No encontramos radiadores con ese nombre.</p>
+        <p className="sin-resultados">No encontramos radiadores con ese criterio.</p>
       ) : (
         <div className="rejilla">
           {filtrados.map((producto) => (
